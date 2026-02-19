@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Willform Demo</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Atmospheric background -->
+  <div class="page-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="container">
+    <header class="header">
+      <h1>Willform Demo</h1>
+    </header>
+
+    <div class="grid">
+      <!-- Connection Health Panel -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Connection Health</h2>
+          <span class="card-badge checking" id="health-badge">checking</span>
+        </div>
+        <div class="card-body">
+          <div class="service-row">
+            <div class="service-info">
+              <span class="status-dot" id="pg-dot"></span>
+              <span class="service-name">PostgreSQL</span>
+            </div>
+            <span class="service-latency" id="pg-latency">&mdash;</span>
+          </div>
+          <div class="service-row">
+            <div class="service-info">
+              <span class="status-dot" id="redis-dot"></span>
+              <span class="service-name">Redis</span>
+            </div>
+            <span class="service-latency" id="redis-latency">&mdash;</span>
+          </div>
+          <div class="uptime-row">
+            <span class="uptime-label">Uptime</span>
+            <span class="uptime-value" id="uptime">&mdash;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deployment Info Panel -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Deployment Info</h2>
+          <span class="card-badge checking" id="env-badge">loading</span>
+        </div>
+        <div class="card-body">
+          <div class="info-grid" id="info-grid">
+            <div class="info-item">
+              <span class="info-label">Hostname</span>
+              <span class="info-value mono" id="info-hostname">&mdash;</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Environment</span>
+              <span class="info-value" id="info-env">&mdash;</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Node.js</span>
+              <span class="info-value mono" id="info-node">&mdash;</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Memory</span>
+              <span class="info-value mono" id="info-memory">&mdash;</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Started</span>
+              <span class="info-value" id="info-started">&mdash;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architecture Panel -->
+      <div class="card card-full">
+        <div class="card-header">
+          <h2>Architecture</h2>
+        </div>
+        <div class="card-body topology-container">
+          <svg id="topology" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+            <!-- Browser node -->
+            <g class="topo-node">
+              <rect x="110" y="10" width="80" height="36" rx="8" class="topo-box browser-box"/>
+              <text x="150" y="33" class="topo-text">Browser</text>
+            </g>
+
+            <!-- App node -->
+            <g class="topo-node">
+              <rect x="110" y="90" width="80" height="36" rx="8" class="topo-box app-box"/>
+              <text x="150" y="113" class="topo-text">App</text>
+            </g>
+
+            <!-- PostgreSQL node -->
+            <g class="topo-node">
+              <rect x="30" y="170" width="100" height="36" rx="8" class="topo-box pg-box"/>
+              <text x="80" y="193" class="topo-text">PostgreSQL</text>
+              <circle cx="30" cy="188" r="4" class="topo-status" id="topo-pg-dot"/>
+            </g>
+
+            <!-- Redis node -->
+            <g class="topo-node">
+              <rect x="170" y="170" width="100" height="36" rx="8" class="topo-box redis-box"/>
+              <text x="220" y="193" class="topo-text">Redis</text>
+              <circle cx="170" cy="188" r="4" class="topo-status" id="topo-redis-dot"/>
+            </g>
+
+            <!-- Browser -> App -->
+            <line x1="150" y1="46" x2="150" y2="90" class="topo-line active" id="line-browser-app"/>
+
+            <!-- App -> PostgreSQL -->
+            <line x1="130" y1="126" x2="90" y2="170" class="topo-line" id="line-app-pg"/>
+
+            <!-- App -> Redis -->
+            <line x1="170" y1="126" x2="210" y2="170" class="topo-line" id="line-app-redis"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
